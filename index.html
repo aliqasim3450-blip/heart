@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Human Heart</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #fff0f0; color: #222; margin: 0; text-align: center; }
+        header { background-color: #c62828; color: white; padding: 20px; }
+        .box { background-color: white; max-width: 600px; margin: 20px auto; padding: 20px; border-radius: 10px; }
+        h2 { color: #c62828; }
+        button { padding: 10px 15px; margin: 5px; cursor: pointer; }
+
+        /* dhadakne wala dil */
+        #heart { font-size: 100px; animation: beat 0.8s infinite; }
+        @keyframes beat {
+            0% { transform: scale(1); }
+            30% { transform: scale(1.25); }
+            60% { transform: scale(1); }
+        }
+
+        /* blood flow ke dabbe */
+        .part { color: white; padding: 18px 5px; margin: 5px; border-radius: 10px; opacity: 0.35; }
+        .blue { background-color: #1565c0; }
+        .red { background-color: #c62828; }
+        .row { display: flex; }
+        .row .part { flex: 1; }
+        .active { opacity: 1; border: 4px solid #ffc107; }
+
+        @media (prefers-color-scheme: dark) {
+            body { background-color: #241414; color: #eee; }
+            .box { background-color: #352222; }
+            h2 { color: #ff8a80; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>The Human Heart</h1>
+        <p>A pump that works all day and night</p>
+    </header>
+
+    <div class="box">
+        <h2>What does the heart do?</h2>
+        <p>The heart is a muscle that pumps blood to the whole body. Blood carries oxygen and food to our cells. The heart has 4 chambers.</p>
+    </div>
+
+    <div class="box">
+        <h2>Heartbeat Machine</h2>
+        <div id="heart">❤️</div>
+        <p><b><span id="bpm">75</span> beats per minute</b></p>
+        <input type="range" id="speed" min="50" max="180" value="75" oninput="setSpeed(this.value)">
+        <br>
+        <button onclick="setSpeed(55)">😴 Sleeping</button>
+        <button onclick="setSpeed(75)">🧍 Resting</button>
+        <button onclick="setSpeed(150)">🏃 Running</button>
+        <p id="info">Move the slider or press a button.</p>
+    </div>
+
+    <div class="box">
+        <h2>Blood Flow Journey</h2>
+        <p>Press the button to follow the blood.</p>
+
+        <div class="part blue" id="p2">🫁 Lungs (blood gets oxygen)</div>
+
+        <!-- dil ka right side hamare left mein dikhta hai -->
+        <div class="row">
+            <div class="part blue" id="p0">Right Atrium</div>
+            <div class="part red" id="p3">Left Atrium</div>
+        </div>
+        <div class="row">
+            <div class="part blue" id="p1">Right Ventricle</div>
+            <div class="part red" id="p4">Left Ventricle</div>
+        </div>
+
+        <div class="part red" id="p5">🧍 Body (uses oxygen)</div>
+
+        <p id="story">🔵 Blue = less oxygen, 🔴 Red = more oxygen</p>
+        <button onclick="nextStep()">Next Step ▶</button>
+    </div>
+
+    <div class="box">
+        <h2>Blood Vessels</h2>
+        <p>🔴 <b>Arteries</b> carry blood away from the heart.</p>
+        <p>🔵 <b>Veins</b> bring blood back to the heart.</p>
+        <p>🕸️ <b>Capillaries</b> are very thin tubes that give oxygen to cells.</p>
+        <p>The heart also has 4 <b>valves</b>. They work like doors and stop blood going backwards.</p>
+    </div>
+
+    <div class="box">
+        <h2>What is inside Blood?</h2>
+        <p>Click each button.</p>
+        <button onclick="showBlood('Red blood cells carry oxygen.')">🔴 Red Cells</button>
+        <button onclick="showBlood('White blood cells fight germs.')">⚪ White Cells</button>
+        <button onclick="showBlood('Platelets help blood to clot when we get a cut.')">🩹 Platelets</button>
+        <button onclick="showBlood('Plasma is the liquid part that carries everything.')">💧 Plasma</button>
+        <p id="blood"></p>
+    </div>
+
+    <div class="box">
+        <h2>Check Your Pulse</h2>
+        <p>Put two fingers on your wrist. Press Start and count the beats for 15 seconds.</p>
+        <button onclick="startTimer()">⏱️ Start</button>
+        <h2 id="timer">15</h2>
+        <p>Beats you counted: <input type="number" id="count" min="0"></p>
+        <button onclick="findPulse()">Find my pulse</button>
+        <p id="pulse"></p>
+    </div>
+
+    <div class="box">
+        <h2>Game: Good or Bad for the Heart?</h2>
+        <h3 id="habit">🏃 Playing outside daily</h3>
+        <button onclick="play('good')">👍 Good</button>
+        <button onclick="play('bad')">👎 Bad</button>
+        <p id="score">Score: 0</p>
+    </div>
+
+    <div class="box">
+        <h2>Fun Facts</h2>
+        <p id="fact">Press the button to see a fact.</p>
+        <button onclick="nextFact()">💡 New Fact</button>
+    </div>
+
+    <div class="box">
+        <h2>Quiz</h2>
+        <p>How many chambers are in the human heart?</p>
+        <button onclick="answer('result1', false)">2</button>
+        <button onclick="answer('result1', true)">4</button>
+        <button onclick="answer('result1', false)">6</button>
+        <p id="result1"></p>
+
+        <p>Where does blood get oxygen?</p>
+        <button onclick="answer('result2', true)">Lungs</button>
+        <button onclick="answer('result2', false)">Stomach</button>
+        <p id="result2"></p>
+    </div>
+
+    <div class="box">
+        <p><b>Made by:</b> Abdulla</p>
+    </div>
+
+    <script>
+        // dil ki speed badlo
+        function setSpeed(value) {
+            document.getElementById("bpm").innerHTML = value;
+            document.getElementById("speed").value = value;
+
+            // 60 second ko beats se divide karo = ek beat ka time
+            document.getElementById("heart").style.animationDuration = (60 / value) + "s";
+
+            var info = document.getElementById("info");
+            if (value < 60) {
+                info.innerHTML = "Slow: the body is relaxing.";
+            } else if (value <= 100) {
+                info.innerHTML = "Normal resting speed.";
+            } else {
+                info.innerHTML = "Fast: muscles need more oxygen.";
+            }
+        }
+
+        // blood ke safar ke 6 steps
+        var stories = [
+            "1. Blood from the body enters the Right Atrium.",
+            "2. It moves to the Right Ventricle.",
+            "3. It is pumped to the Lungs and gets oxygen.",
+            "4. It comes back to the Left Atrium.",
+            "5. It moves to the Left Ventricle.",
+            "6. It is pumped to the whole Body."
+        ];
+        var step = 0;
+
+        function nextStep() {
+            // pehle sab dabbo se highlight hatao
+            for (var i = 0; i < 6; i++) {
+                document.getElementById("p" + i).classList.remove("active");
+            }
+            document.getElementById("p" + step).classList.add("active");
+            document.getElementById("story").innerHTML = stories[step];
+
+            step = step + 1;
+            if (step == 6) {
+                step = 0;   // dobara shuru
+            }
+        }
+
+        function showBlood(text) {
+            document.getElementById("blood").innerHTML = text;
+        }
+
+        // 15 second ka timer
+        var timer;
+        function startTimer() {
+            clearInterval(timer);   // purana timer band karo
+            var seconds = 15;
+            document.getElementById("timer").innerHTML = seconds;
+
+            timer = setInterval(function () {
+                seconds = seconds - 1;
+                document.getElementById("timer").innerHTML = seconds;
+                if (seconds == 0) {
+                    clearInterval(timer);
+                    document.getElementById("timer").innerHTML = "Stop!";
+                }
+            }, 1000);
+        }
+
+        // 15 second x 4 = 1 minute
+        function findPulse() {
+            var count = Number(document.getElementById("count").value);
+            document.getElementById("pulse").innerHTML = "Your pulse is about " + (count * 4) + " beats per minute.";
+        }
+
+        // good or bad game
+        var habits = ["🏃 Playing outside daily", "🚬 Smoking", "🍎 Eating fruits", "🍟 Eating fried food every day", "😴 Sleeping well"];
+        var answers = ["good", "bad", "good", "bad", "good"];
+        var number = 0;
+        var score = 0;
+
+        function play(choice) {
+            if (number == habits.length) {
+                // game khatam, dobara shuru
+                number = 0;
+                score = 0;
+                document.getElementById("habit").innerHTML = habits[0];
+                document.getElementById("score").innerHTML = "Score: 0";
+                return;
+            }
+
+            if (choice == answers[number]) {
+                score = score + 1;
+            }
+            number = number + 1;
+            document.getElementById("score").innerHTML = "Score: " + score;
+
+            if (number == habits.length) {
+                document.getElementById("habit").innerHTML = "Game over! Press any button to play again.";
+            } else {
+                document.getElementById("habit").innerHTML = habits[number];
+            }
+        }
+
+        var facts = [
+            "Your heart is about the size of your fist.",
+            "It beats around 1 lakh times in a day.",
+            "At rest it pumps about 5 litres of blood every minute.",
+            "The lub-dub sound comes from the valves closing."
+        ];
+        var factNumber = 0;
+
+        function nextFact() {
+            document.getElementById("fact").innerHTML = facts[factNumber];
+            factNumber = (factNumber + 1) % facts.length;
+        }
+
+        function answer(id, correct) {
+            if (correct) {
+                document.getElementById(id).innerHTML = "✅ Correct!";
+            } else {
+                document.getElementById(id).innerHTML = "❌ Try again.";
+            }
+        }
+    </script>
+
+</body>
+</html>
